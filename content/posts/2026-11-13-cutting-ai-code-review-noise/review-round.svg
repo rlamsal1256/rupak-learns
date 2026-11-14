@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 406" role="img" aria-label="A finding is shown only if the verifier fails to disprove it" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker>
+  </defs>
+  <rect width="760" height="406" rx="12" fill="#ffffff"/>
+  <text x="24" y="30" font-size="15" font-weight="600" fill="#1f1f1f">A finding is shown only if the verifier fails to disprove it</text>
+  <g fill="none" stroke="#8a8a8a" stroke-width="1.25">
+    <path d="M176 128H193V92H210" marker-end="url(#arrow)"/>
+    <path d="M176 128H193V164H210" marker-end="url(#arrow)"/>
+    <path d="M362 92H379V128"/>
+    <path d="M362 164H379V128"/>
+    <path d="M379 128H396" marker-end="url(#arrow)"/>
+    <path d="M548 128H582" marker-end="url(#arrow)"/>
+    <path d="M658 154V242" marker-end="url(#arrow)"/>
+    <path d="M622 154V200H472V242" marker-end="url(#arrow)"/>
+    <path d="M658 294V330" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="none" stroke="#8a8a8a" stroke-width="1.25">
+    <rect x="24" y="102" width="152" height="52" rx="8"/>
+    <rect x="210" y="66" width="152" height="52" rx="8"/>
+    <rect x="210" y="138" width="152" height="52" rx="8"/>
+    <rect x="396" y="102" width="152" height="52" rx="8"/>
+    <rect x="582" y="242" width="152" height="52" rx="8"/>
+    <rect x="396" y="242" width="152" height="52" rx="8"/>
+    <rect x="582" y="330" width="152" height="52" rx="8"/>
+  </g>
+  <rect x="582" y="102" width="152" height="52" rx="8" fill="#d97757" fill-opacity="0.12" stroke="#d97757" stroke-width="2"/>
+  <g text-anchor="middle" font-weight="600" fill="#1f1f1f">
+    <text x="100" y="125">Pull request</text>
+    <text x="286" y="89">Claude finder</text>
+    <text x="286" y="161">Codex finder</text>
+    <text x="472" y="125">Pooled findings</text>
+    <text x="658" y="125">Verifier</text>
+    <text x="658" y="265">Kept as a draft</text>
+    <text x="472" y="265">Dropped</text>
+    <text x="658" y="353">A person sends</text>
+  </g>
+  <g text-anchor="middle" font-size="11.5" fill="#5f5f5f">
+    <text x="100" y="143">diff and ticket</text>
+    <text x="286" y="107">reviews blind</text>
+    <text x="286" y="179">reviews blind</text>
+    <text x="472" y="143">no vote</text>
+    <text x="658" y="143" fill="#1f1f1f">tries to disprove it</text>
+    <text x="658" y="283">could not disprove</text>
+    <text x="472" y="283">reason recorded</text>
+    <text x="658" y="371">nothing auto-posts</text>
+    <text x="547" y="192">disproved</text>
+  </g>
+  <text x="670" y="204" font-size="11.5" fill="#5f5f5f">survives</text>
+</svg>
