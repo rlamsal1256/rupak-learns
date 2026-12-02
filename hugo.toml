@@ -5,6 +5,8 @@ theme = 'PaperMod'
 
 [params]
   description = 'A simple blog for documenting weekly learnings'
+  # Link-preview image for pages without a cover image of their own
+  images = ['og-default.png']
   author = 'Rupak'
   ShowReadingTime = true
   ShowShareButtons = false
