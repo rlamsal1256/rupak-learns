@@ -4,7 +4,7 @@ import { url } from './url';
 
 declare global {
   interface Window {
-    PagefindUI: new (options: Record<string, unknown>) => unknown;
+    PagefindUI: new (options: Record<string, unknown>) => { triggerSearch(term: string): void };
   }
 }
 
@@ -25,12 +25,34 @@ function loadPagefindUI(): Promise<void> {
   return ready;
 }
 
-/** Renders the search box into `element` once, then focuses it. */
+/**
+ * Renders the search box into `element` once, then focuses it.
+ * Pagefind's own input only exists after its script loads, so a stand-in input takes
+ * keystrokes in the meantime and hands what was typed to Pagefind.
+ */
 export async function mountSearch(element: HTMLElement): Promise<void> {
-  if (!element.dataset.mounted) {
-    element.dataset.mounted = 'true';
-    await loadPagefindUI();
-    new window.PagefindUI({ element, baseUrl: url('/'), showImages: false, resetStyles: false });
+  if (element.dataset.mounted) {
+    element.querySelector('input')?.focus();
+    return;
   }
-  element.querySelector('input')?.focus();
+  element.dataset.mounted = 'true';
+  const standIn = document.createElement('input');
+  standIn.type = 'text';
+  standIn.className = 'pagefind-ui__search-input search-stand-in';
+  standIn.placeholder = 'Search';
+  standIn.setAttribute('aria-label', 'Search');
+  element.append(standIn);
+  standIn.focus();
+
+  await loadPagefindUI();
+  const typed = standIn.value;
+  standIn.remove();
+  const ui = new window.PagefindUI({ element, baseUrl: url('/'), showImages: false, resetStyles: false });
+  if (typed) ui.triggerSearch(typed);
+  const input = element.querySelector<HTMLInputElement>('input');
+  if (input) {
+    if (typed) input.value = typed;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
 }

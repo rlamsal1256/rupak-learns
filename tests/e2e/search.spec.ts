@@ -43,6 +43,15 @@ for (const key of ['Meta+k', 'Control+k']) {
 // Umami's script is the one third-party request the spec allows (present only when an id is set).
 const ALLOWED_HOSTS = ['localhost', 'cloud.umami.is'];
 
+test('typing straight after ⌘K keeps every character', async ({ page }) => {
+  await page.goto('');
+  await page.keyboard.press('Meta+k');
+  await page.keyboard.type('review', { delay: 20 });
+  const dialog = page.locator('dialog#search-dialog');
+  await expect(dialog.getByRole('search').getByRole('textbox')).toHaveValue('review');
+  await expect(results(page, dialog).first()).toBeVisible();
+});
+
 test('pages make no requests to other hosts', async ({ page }) => {
   const offsite: string[] = [];
   page.on('request', (r) => {

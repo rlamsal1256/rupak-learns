@@ -31,6 +31,17 @@ const { eager = false } = Astro.props;
     font-family: var(--font-body);
     font-weight: 400;
   }
+  /* Shown for the moment before Pagefind's own input exists; sized to match it. */
+  .search :global(.search-stand-in) {
+    width: 100%;
+    height: 57.6px;
+    padding: 0 0.9rem 0 3.4rem;
+    font-size: 1.1rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
   .search :global(.pagefind-ui__search-clear) {
     font-family: var(--font-mono);
     font-size: 0.75rem;
