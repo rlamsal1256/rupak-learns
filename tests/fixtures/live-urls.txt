@@ -1,5 +1,6 @@
 /rupak-learns/
 /rupak-learns/categories/
+/rupak-learns/categories/index.xml
 /rupak-learns/index.xml
 /rupak-learns/og-default.png
 /rupak-learns/page/1/
@@ -41,6 +42,7 @@
 /rupak-learns/tags/hugo/
 /rupak-learns/tags/hugo/index.xml
 /rupak-learns/tags/hugo/page/1/
+/rupak-learns/tags/index.xml
 /rupak-learns/tags/skills/
 /rupak-learns/tags/skills/index.xml
 /rupak-learns/tags/skills/page/1/

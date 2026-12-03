@@ -25,6 +25,17 @@ test('a tag feed has only that tag’s posts', () => {
   );
 });
 
+test('the tags feed has one item per tag, linking to the tag page', () => {
+  const tags = [...new Set(posts.flatMap((p) => p.tags))].sort();
+  assert.deepEqual(itemLinks('/rupak-learns/tags/index.xml'), tags.map((t) => `${SITE}/rupak-learns/tags/${t}/`));
+});
+
+test('the categories feed is valid RSS with no items', () => {
+  const body = readFileSync(distPath('/rupak-learns/categories/index.xml'), 'utf8');
+  assert.match(body, /^<\?xml[\s\S]*<rss[\s>]/);
+  assert.equal(itemLinks('/rupak-learns/categories/index.xml').length, 0);
+});
+
 test('sitemap.xml lists every real page and no redirect stubs', () => {
   const locs = xml('/rupak-learns/sitemap.xml').querySelectorAll('loc').map((l) => l.text.trim());
   for (const p of posts) assert.ok(locs.includes(`${SITE}/rupak-learns/posts/${p.slug}/`), p.slug);
