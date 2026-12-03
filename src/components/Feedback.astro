@@ -1,0 +1,89 @@
+---
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<div class="feedback" data-slug={slug}>
+  <p class="question">Was this useful?</p>
+  <div class="buttons">
+    <button type="button" data-umami-event="useful" data-umami-event-post={slug} data-umami-event-vote="yes">👍 yes</button>
+    <button type="button" data-umami-event="useful" data-umami-event-post={slug} data-umami-event-vote="no">👎 not really</button>
+  </div>
+  <p class="thanks" hidden>Thanks for the signal.</p>
+</div>
+
+<script>
+  // Umami's own click listener records the vote from the data-umami-* attributes.
+  // This only swaps the buttons for a thank-you and remembers the vote on this device.
+  // Buttons are hidden, never removed, so Umami still sees the clicked element.
+  for (const box of document.querySelectorAll<HTMLElement>('.feedback')) {
+    const key = `useful:${box.dataset.slug}`;
+    const buttons = box.querySelector<HTMLElement>('.buttons')!;
+    const thanks = box.querySelector<HTMLElement>('.thanks')!;
+    const showThanks = () => {
+      buttons.hidden = true;
+      thanks.hidden = false;
+    };
+
+    try {
+      if (localStorage.getItem(key)) showThanks();
+    } catch {
+      // Storage blocked: ask again on every visit.
+    }
+
+    for (const button of buttons.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        try {
+          localStorage.setItem(key, button.dataset.umamiEventVote!);
+        } catch {
+          // Storage blocked: the thank-you still shows for this visit.
+        }
+        showThanks();
+      });
+    }
+  }
+</script>
+
+<style>
+  .feedback {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+  }
+  .question,
+  .thanks {
+    margin: 0;
+    font-family: var(--font-title);
+    font-style: italic;
+    color: var(--ink);
+  }
+  .buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .buttons[hidden],
+  .thanks[hidden] {
+    display: none;
+  }
+  button {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--soft);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+</style>
