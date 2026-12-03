@@ -1,0 +1,68 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  slugFromEntryPath,
+  readingMinutes,
+  formatDate,
+  sortPosts,
+  groupByYear,
+  neighbors,
+  visiblePosts,
+} from '../../src/lib/post-utils.ts';
+
+test('slugFromEntryPath handles bundles and flat files', () => {
+  assert.equal(slugFromEntryPath('2026-12-02-ai-flow-stops-twice/index.md'), '2026-12-02-ai-flow-stops-twice');
+  assert.equal(slugFromEntryPath('2025-11-14-skills-explained.md'), '2025-11-14-skills-explained');
+});
+
+test('formatDate keeps the front-matter day in any timezone', () => {
+  // test:unit runs with TZ=America/New_York, where local midnight is still the previous UTC day
+  const d = new Date('2026-12-03');
+  assert.equal(formatDate(d, 'iso'), '2026-12-03');
+  assert.equal(formatDate(d, 'short'), 'Dec 03');
+});
+
+test('readingMinutes uses 213 wpm and never returns 0', () => {
+  assert.equal(readingMinutes(''), 1);
+  assert.equal(readingMinutes('w '.repeat(213)), 1);
+  assert.equal(readingMinutes('w '.repeat(214)), 2);
+});
+
+const p = (id: string, date: string, draft = false) => ({ id, data: { date: new Date(date), draft } });
+const a = p('2025-11-14-a', '2025-11-14');
+const b = p('2026-12-03-b', '2026-12-03');
+const c = p('2026-12-03-c', '2026-12-03');
+
+test('sortPosts: newest first, ties by id asc', () => {
+  assert.deepEqual(sortPosts([a, c, b]).map((x) => x.id), ['2026-12-03-b', '2026-12-03-c', '2025-11-14-a']);
+});
+
+test('sortPosts does not mutate its input', () => {
+  const input = [a, c, b];
+  sortPosts(input);
+  assert.deepEqual(input.map((x) => x.id), ['2025-11-14-a', '2026-12-03-c', '2026-12-03-b']);
+});
+
+test('groupByYear: years desc, order kept', () => {
+  assert.deepEqual(
+    groupByYear(sortPosts([a, b, c])).map((g) => [g.year, g.posts.map((x) => x.id)]),
+    [
+      [2026, ['2026-12-03-b', '2026-12-03-c']],
+      [2025, ['2025-11-14-a']],
+    ],
+  );
+});
+
+test('neighbors: prev is older, next is newer, ends undefined', () => {
+  const s = sortPosts([a, b, c]);
+  assert.equal(neighbors(s, '2026-12-03-c').prev?.id, '2025-11-14-a');
+  assert.equal(neighbors(s, '2026-12-03-c').next?.id, '2026-12-03-b');
+  assert.equal(neighbors(s, '2026-12-03-b').next, undefined);
+  assert.equal(neighbors(s, '2025-11-14-a').prev, undefined);
+});
+
+test('visiblePosts drops drafts only in production', () => {
+  const d = p('2026-12-04-d', '2026-12-04', true);
+  assert.deepEqual(visiblePosts([a, d], true).map((x) => x.id), ['2025-11-14-a']);
+  assert.equal(visiblePosts([a, d], false).length, 2);
+});

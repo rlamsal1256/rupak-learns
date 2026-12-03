@@ -14,18 +14,20 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-package-lock.json
 yarn.lock
 
 # Build outputs
-build/
+/build/
 _site/
 .cache/
 
-# Hugo
-public/
-resources/
-.hugo_build.lock
+# Astro
+dist/
+.astro/
+
+# Tests
+test-results/
+playwright-report/
 
 # OS
 .DS_Store

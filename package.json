@@ -1,0 +1,21 @@
+{
+  "name": "rupak-learns",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:unit": "TZ=America/New_York node --test 'tests/unit/*.test.ts'",
+    "test:build": "node --test 'tests/build/*.test.ts'",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run build && npm run test:build && npm run test:e2e"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "node-html-parser": "^9.0.10"
+  }
+}
