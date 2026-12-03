@@ -1,0 +1,55 @@
+---
+// The Pagefind search box. `eager` mounts it on page load (the /search/ page);
+// otherwise the owner mounts it with mountSearch() when needed (the ⌘K dialog).
+interface Props {
+  eager?: boolean;
+}
+const { eager = false } = Astro.props;
+---
+
+<div class="search" data-eager={eager ? 'true' : undefined}></div>
+
+<script>
+  import { mountSearch } from '../lib/search';
+
+  for (const el of document.querySelectorAll<HTMLElement>('.search[data-eager]')) mountSearch(el);
+</script>
+
+<style>
+  .search {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--bg);
+    --pagefind-ui-border: var(--rule);
+    --pagefind-ui-tag: var(--rule);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 6px;
+    --pagefind-ui-font: var(--font-body);
+  }
+  .search :global(.pagefind-ui__search-input) {
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+  .search :global(.pagefind-ui__search-clear) {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  .search :global(.pagefind-ui__result-title) {
+    font-family: var(--font-title);
+  }
+  .search :global(.pagefind-ui__result-link) {
+    color: var(--ink);
+  }
+  .search :global(.pagefind-ui__result-excerpt),
+  .search :global(.pagefind-ui__message) {
+    color: var(--soft);
+  }
+  .search :global(mark) {
+    background: none;
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "test:unit": "TZ=America/New_York node --test 'tests/unit/*.test.ts'",
     "test:build": "node --test 'tests/build/*.test.ts'",
@@ -21,6 +21,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
-    "node-html-parser": "^9.0.10"
+    "node-html-parser": "^9.0.10",
+    "pagefind": "^1.6.0"
   }
 }

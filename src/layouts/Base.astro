@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import Search from '../components/Search.astro';
 
 interface Props {
   title: string;
@@ -29,5 +30,39 @@ const { title } = Astro.props;
     <main class="wrap">
       <slot />
     </main>
+    <dialog id="search-dialog" aria-label="Search posts">
+      <Search />
+    </dialog>
   </body>
 </html>
+
+<script>
+  import { mountSearch } from '../lib/search';
+
+  const dialog = document.querySelector<HTMLDialogElement>('#search-dialog')!;
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (!dialog.open) dialog.showModal();
+      mountSearch(dialog.querySelector<HTMLElement>('.search')!);
+    }
+  });
+  // A click on the backdrop lands on the dialog element itself.
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+</script>
+
+<style>
+  dialog {
+    width: min(40rem, calc(100vw - 2 * var(--gutter)));
+    max-height: 80vh;
+    margin: 10vh auto auto;
+    padding: 1.25rem;
+    background: var(--bg);
+    color: var(--soft);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+</style>
