@@ -1,0 +1,67 @@
+---
+import type { Post } from '../lib/posts';
+import { formatDate, groupByYear } from '../lib/post-utils';
+import { url } from '../lib/url';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<div class="post-list">
+  {
+    groupByYear(posts).map((group) => (
+      <section>
+        <h2 class="year">— {group.year}</h2>
+        <ul>
+          {group.posts.map((post) => (
+            <li>
+              <time datetime={formatDate(post.data.date, 'iso')}>{formatDate(post.data.date, 'short')}</time>
+              <a href={url(`posts/${post.id}/`)}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .year {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--accent);
+    margin: 1.5rem 0 0.5rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  time {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding-top: 0.3rem;
+  }
+  a {
+    font-family: var(--font-title);
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { SITE } from '../site';
+
+const posts = await getPosts();
+---
+
+<Base title={SITE.title}>
+  <p class="intro">{SITE.intro}</p>
+  <PostList posts={posts} />
+</Base>
+
+<style>
+  .intro {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    max-width: 34rem;
+    margin: 0 0 2.25rem;
+  }
+</style>
