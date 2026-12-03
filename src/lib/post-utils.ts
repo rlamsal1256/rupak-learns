@@ -65,10 +65,12 @@ export function excerpt(markdown: string, maxChars: number): string {
     markdown
       .split(/\n\s*\n/)
       .map((p) => p.trim())
-      .find((p) => p && !/^(#|!\[|\||[-*+] |\d+\. |>|```)/.test(p)) ?? '';
+      .find((p) => p && !/^(#|!\[|\||[-*+] |\d+\. |```|<|([-*_])\2{2,}\s*$)/.test(p)) ?? '';
   const text = paragraph
+    .replace(/^>\s?/gm, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`]/g, '')
+    .replace(/[*`]/g, '')
+    .replace(/(?<![A-Za-z0-9])_+|_+(?![A-Za-z0-9])/g, '')
     .replace(/\s+/g, ' ')
     .trim();
   if (text.length <= maxChars) return text;

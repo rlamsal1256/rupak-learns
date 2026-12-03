@@ -86,3 +86,19 @@ test('excerpt: cut at a word boundary with an ellipsis', () => {
   assert.equal(excerpt('one two three four', 12), 'one two…');
   assert.equal(excerpt('one two', 12), 'one two');
 });
+
+test('excerpt skips horizontal rules and raw HTML to reach prose', () => {
+  assert.equal(excerpt('---\n\n<div>x</div>\n\n***\n\nReal text here.', 200), 'Real text here.');
+});
+
+test('excerpt keeps underscores inside words but drops emphasis marks', () => {
+  assert.equal(excerpt('Set max_tokens with _care_.', 200), 'Set max_tokens with care.');
+});
+
+test('excerpt is empty when there is no prose', () => {
+  assert.equal(excerpt('## Only a heading\n\n![img](a.svg)', 200), '');
+});
+
+test('excerpt reads a leading blockquote as prose', () => {
+  assert.equal(excerpt('## Key Insight\n\n> Skills are portable.\n> And reusable.\n\n---', 200), 'Skills are portable. And reusable.');
+});

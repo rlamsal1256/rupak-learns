@@ -63,6 +63,13 @@ function buildHomeWithUmamiId(id: string): HTMLElement {
 }
 
 // These build their own copies, so they hold whether or not CI set an id for the main dist/.
+test('a post whose body starts with a rule still gets a real preview text', () => {
+  const page = readPage('/rupak-learns/posts/2025-11-14-skills-explained/');
+  const description = meta(page, 'og:description') ?? '';
+  assert.ok(description.length > 20, `description is ${JSON.stringify(description)}`);
+  assert.match(description, /^Skills are portable and reusable/);
+});
+
 test('no analytics script without an Umami website id', () => {
   assert.equal(buildHomeWithUmamiId('').querySelectorAll('script[src*="umami"]').length, 0);
 });
