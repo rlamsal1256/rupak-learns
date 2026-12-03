@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+import { tagCounts } from '../../lib/post-utils';
+import { url } from '../../lib/url';
+import { SITE } from '../../site';
+
+const tags = tagCounts(await getPosts());
+---
+
+<Base title={`Tags | ${SITE.title}`}>
+  <h1>Tags</h1>
+  <ul class="tags">
+    {
+      tags.map(({ tag, count }) => (
+        <li>
+          <a href={url(`tags/${tag}/`)}>#{tag}</a> <span class="count">{count}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+  a {
+    font-family: var(--font-title);
+    font-size: 1.1875rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+</style>

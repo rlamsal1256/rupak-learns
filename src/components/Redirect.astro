@@ -1,0 +1,23 @@
+---
+// Stand-in for a URL the old Hugo site published: sends the reader on, carrying the deploy base.
+import { url } from '../lib/url';
+
+interface Props {
+  to: string; // site path without the base, e.g. 'tags/'
+}
+const target = url(Astro.props.to);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, Astro.site).href} />
+  </head>
+  <body>
+    <a href={target}>Continue to {target}</a>
+  </body>
+</html>

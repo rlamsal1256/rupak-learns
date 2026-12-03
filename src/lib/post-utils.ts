@@ -52,3 +52,9 @@ export function neighbors<T extends { id: string }>(sorted: T[], id: string): { 
 export function visiblePosts<T extends { data: { draft: boolean } }>(posts: T[], isProd: boolean): T[] {
   return isProd ? posts.filter((p) => !p.data.draft) : posts;
 }
+
+export function tagCounts(posts: { data: { tags: string[] } }[]): { tag: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const post of posts) for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => a.tag.localeCompare(b.tag));
+}

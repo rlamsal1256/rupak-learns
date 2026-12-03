@@ -8,6 +8,7 @@ import {
   groupByYear,
   neighbors,
   visiblePosts,
+  tagCounts,
 } from '../../src/lib/post-utils.ts';
 
 test('slugFromEntryPath handles bundles and flat files', () => {
@@ -65,4 +66,12 @@ test('visiblePosts drops drafts only in production', () => {
   const d = p('2026-12-04-d', '2026-12-04', true);
   assert.deepEqual(visiblePosts([a, d], true).map((x) => x.id), ['2025-11-14-a']);
   assert.equal(visiblePosts([a, d], false).length, 2);
+});
+
+test('tagCounts: every tag once, alphabetical, with post counts', () => {
+  const t = (id: string, tags: string[]) => ({ id, data: { tags } });
+  assert.deepEqual(tagCounts([t('a', ['evals', 'ai']), t('b', ['ai'])]), [
+    { tag: 'ai', count: 2 },
+    { tag: 'evals', count: 1 },
+  ]);
 });

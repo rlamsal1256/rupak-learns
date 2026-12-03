@@ -1,0 +1,11 @@
+---
+import Redirect from '../../../../../components/Redirect.astro';
+import { getPosts } from '../../../../../lib/posts';
+import { tagCounts } from '../../../../../lib/post-utils';
+
+export async function getStaticPaths() {
+  return tagCounts(await getPosts()).map(({ tag }) => ({ params: { tag } }));
+}
+---
+
+<Redirect to={`tags/${Astro.params.tag}/`} />
