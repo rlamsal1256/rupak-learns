@@ -40,10 +40,13 @@ for (const key of ['Meta+k', 'Control+k']) {
   });
 }
 
+// Umami's script is the one third-party request the spec allows (present only when an id is set).
+const ALLOWED_HOSTS = ['localhost', 'cloud.umami.is'];
+
 test('pages make no requests to other hosts', async ({ page }) => {
   const offsite: string[] = [];
   page.on('request', (r) => {
-    if (new URL(r.url()).hostname !== 'localhost') offsite.push(r.url());
+    if (!ALLOWED_HOSTS.includes(new URL(r.url()).hostname)) offsite.push(r.url());
   });
   await page.goto('');
   await page.goto('posts/2026-12-03-ai-workflow-bottleneck-is-me/');

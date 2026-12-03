@@ -47,28 +47,31 @@ test('post page head describes the post', () => {
   assert.equal(meta(page, 'article:published_time'), POST.date);
 });
 
-test('no analytics script without an Umami website id', () => {
-  for (const url of ['/rupak-learns/', `/rupak-learns/posts/${POST.slug}/`]) {
-    assert.equal(readPage(url).querySelectorAll('script[src*="umami"]').length, 0, url);
-  }
-});
-
-test('Umami loads, limited to the live domain, when an id is configured', () => {
+/** Builds the site into a temp folder with the given Umami id ('' = none) and returns its home page. */
+function buildHomeWithUmamiId(id: string): HTMLElement {
   const out = mkdtempSync(path.join(tmpdir(), 'umami-build-'));
   try {
     execFileSync('npx', ['astro', 'build', '--outDir', out], {
       cwd: ROOT,
-      env: { ...process.env, PUBLIC_UMAMI_WEBSITE_ID: 'test-id' },
+      env: { ...process.env, PUBLIC_UMAMI_WEBSITE_ID: id },
       stdio: 'pipe',
     });
-    const page = parse(readFileSync(path.join(out, 'index.html'), 'utf8'));
-    const script = page.querySelector('script[src="https://cloud.umami.is/script.js"]');
-    assert.ok(script, 'no Umami script');
-    assert.equal(script.getAttribute('data-website-id'), 'test-id');
-    assert.equal(script.getAttribute('data-domains'), 'rlamsal1256.github.io');
-    assert.ok(script.hasAttribute('defer'));
+    return parse(readFileSync(path.join(out, 'index.html'), 'utf8'));
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
+}
+
+// These build their own copies, so they hold whether or not CI set an id for the main dist/.
+test('no analytics script without an Umami website id', () => {
+  assert.equal(buildHomeWithUmamiId('').querySelectorAll('script[src*="umami"]').length, 0);
+});
+
+test('Umami loads, limited to the live domain, when an id is configured', () => {
+  const script = buildHomeWithUmamiId('test-id').querySelector('script[src="https://cloud.umami.is/script.js"]');
+  assert.ok(script, 'no Umami script');
+  assert.equal(script.getAttribute('data-website-id'), 'test-id');
+  assert.equal(script.getAttribute('data-domains'), 'rlamsal1256.github.io');
+  assert.ok(script.hasAttribute('defer'));
   assert.ok(readdirSync(DIST).includes('index.html'), 'the main dist/ was left alone');
 });
