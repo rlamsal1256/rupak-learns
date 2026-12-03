@@ -3,12 +3,11 @@ import Base from '../../layouts/Base.astro';
 import { getPosts } from '../../lib/posts';
 import { tagCounts } from '../../lib/post-utils';
 import { url } from '../../lib/url';
-import { SITE } from '../../site';
 
 const tags = tagCounts(await getPosts());
 ---
 
-<Base title={`Tags | ${SITE.title}`}>
+<Base title="Tags">
   <h1>Tags</h1>
   <ul class="tags">
     {

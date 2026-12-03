@@ -9,6 +9,7 @@ import {
   neighbors,
   visiblePosts,
   tagCounts,
+  excerpt,
 } from '../../src/lib/post-utils.ts';
 
 test('slugFromEntryPath handles bundles and flat files', () => {
@@ -74,4 +75,14 @@ test('tagCounts: every tag once, alphabetical, with post counts', () => {
     { tag: 'ai', count: 2 },
     { tag: 'evals', count: 1 },
   ]);
+});
+
+test('excerpt: first prose paragraph as plain text', () => {
+  const md = '\n## Heading\n\n![diagram](x.svg)\n\nI hand **Jira** tickets to an [AI agent](https://x.y) and `code`.\n\nSecond paragraph.';
+  assert.equal(excerpt(md, 200), 'I hand Jira tickets to an AI agent and code.');
+});
+
+test('excerpt: cut at a word boundary with an ellipsis', () => {
+  assert.equal(excerpt('one two three four', 12), 'one two…');
+  assert.equal(excerpt('one two', 12), 'one two');
 });

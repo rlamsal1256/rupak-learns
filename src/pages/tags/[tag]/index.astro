@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import PostList from '../../../components/PostList.astro';
 import { getPosts, type Post } from '../../../lib/posts';
 import { tagCounts } from '../../../lib/post-utils';
-import { SITE } from '../../../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,7 +16,7 @@ const { tag } = Astro.params;
 const { posts } = Astro.props as { posts: Post[] };
 ---
 
-<Base title={`#${tag} | ${SITE.title}`}>
+<Base title={`#${tag}`}>
   <h1>#{tag}</h1>
   <PostList posts={posts} />
 </Base>
