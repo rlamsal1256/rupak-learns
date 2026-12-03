@@ -1,67 +1,54 @@
 # Rupak Learns
 
-A simple blog for documenting weekly learnings. Built with Hugo and deployed to GitHub Pages.
+A blog for documenting what I learn, built with [Astro](https://astro.build) and deployed to GitHub Pages.
 
-## How to Add a Post
+**Live site:** https://rlamsal1256.github.io/rupak-learns/
 
-Create a new markdown file in the `content/posts/` directory:
+## Local development
+
+Node is pinned in `.tool-versions` (asdf: `asdf install`).
 
 ```bash
-hugo new content posts/2025-11-14-topic-name.md
+npm install
+npm run dev       # http://localhost:4321/rupak-learns/
+npm run build     # astro build, then Pagefind indexes dist/
+npm run preview   # serve dist/ locally
+npm test          # unit tests, build, build-output tests, Playwright
 ```
 
-Or manually create: `content/posts/2025-11-14-topic-name.md`
+Search only works on a built site (`npm run build` then `npm run preview`). `npm run dev` has no search index.
 
-## Post Format
+The first time you run the Playwright tests, install the browser: `npx playwright install chromium`.
 
-Each post requires Hugo front matter:
+## Adding a post
+
+Create a folder in `src/content/posts/` named `YYYY-MM-DD-slug`, with an `index.md` and any SVG diagrams beside it:
+
+```
+src/content/posts/2026-12-03-topic-name/
+  index.md
+  diagram.svg
+```
+
+Front matter:
 
 ```markdown
 ---
 title: "Title of What I Learned"
-date: 2025-11-14
+date: 2026-12-03
 draft: false
-tags: ["tag1", "tag2"]
+tags: ["claude", "ai"]
 ---
-
-## Summary
-
-Quick overview of what I learned...
-
-## Details
-
-The meat of the content...
-
-## Resources
-
-- Links
-- References
 ```
 
-## Local Development
+Reference diagrams with a relative path: `![Alt text describing the diagram](diagram.svg)`. A single-file post (`src/content/posts/YYYY-MM-DD-slug.md`) works too when it has no images.
 
-```bash
-# Start local server (with drafts)
-hugo server -D
+The folder name is the URL: `/rupak-learns/posts/YYYY-MM-DD-slug/`. Diagrams are also served unchanged at `/rupak-learns/posts/YYYY-MM-DD-slug/diagram.svg`.
 
-# Build site
-hugo
+## Analytics
 
-# View at http://localhost:1313
-```
-
-## Searching Posts
-
-```bash
-# Search by keyword
-grep -r "keyword" content/posts/
-
-# Search by date
-ls content/posts/ | grep "2025-11"
-```
+[Umami Cloud](https://umami.is), cookieless, so there is no consent banner. It is off until the `UMAMI_WEBSITE_ID` repository variable is set (Settings → Secrets and variables → Actions → Variables). It counts views per post, referrers, and the "Was this useful?" votes, which appear as `useful` events with `post` and `vote` properties.
 
 ## Deployment
 
-Site automatically deploys to GitHub Pages via GitHub Actions when pushing to main branch.
-
-**Live site:** https://rlamsal.github.io/rupak-learns/
+Every push to `main` runs the "Deploy site to Pages" workflow: install, build, run all tests, then publish `dist/` to GitHub Pages. A failing test stops the deploy.
