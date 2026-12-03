@@ -1,0 +1,38 @@
+:root {
+  --bg: #f6f1e7;
+  --ink: #2a2622;
+  --soft: #4a433b;
+  --muted: #8d8273;
+  --rule: #d9cfbd;
+  --accent: #b4532a;
+  color-scheme: light;
+
+  --font-title: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Newsreader Variable', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+
+  --measure: 42rem;
+  --gutter: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #1c1915;
+    --ink: #ece4d6;
+    --soft: #c9bfae;
+    --muted: #8f8574;
+    --rule: #3a332b;
+    --accent: #e08a5f;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #1c1915;
+  --ink: #ece4d6;
+  --soft: #c9bfae;
+  --muted: #8f8574;
+  --rule: #3a332b;
+  --accent: #e08a5f;
+  color-scheme: dark;
+}

@@ -1,0 +1,54 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { url } from '../lib/url';
+---
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href={url('/')}>Rupak{' '}<span>learns</span></a>
+    <div class="links">
+      <a href={url('posts/')}>posts</a>
+      <a href={url('tags/')}>tags</a>
+      <a href={url('search/')}>search ⌘K</a>
+      <a href={url('index.xml')}>rss</a>
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding: 1.5rem 0 0.9rem;
+    margin-bottom: 2.25rem;
+  }
+  .logo {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .links a {
+    text-decoration: none;
+  }
+</style>
