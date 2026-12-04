@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSourcePost } from '../build/helpers.ts';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { parseSourcePost, sourcePosts } from '../build/helpers.ts';
 
 test('parseSourcePost reads the strict front matter publish-post writes', () => {
   const raw = '---\ntitle: "Skills, explained"\ndate: 2025-11-14\ntags: ["claude", "ai"]\ndraft: false\n---\nBody text.\n';
@@ -11,6 +14,7 @@ test('parseSourcePost reads the strict front matter publish-post writes', () => 
     title: 'Skills, explained',
     date: '2025-11-14',
     tags: ['claude', 'ai'],
+    draft: false,
     body: 'Body text.\n',
   });
 });
@@ -26,4 +30,16 @@ test('parseSourcePost accepts any valid YAML a hand-written post might use', () 
 
 test('parseSourcePost gives a post with no tags an empty list', () => {
   assert.deepEqual(parseSourcePost('x.md', null, '---\ntitle: T\ndate: 2026-01-02\n---\n').tags, []);
+});
+
+test('sourcePosts leaves out drafts, as the production build does', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'posts-'));
+  try {
+    writeFileSync(path.join(dir, 'live.md'), '---\ntitle: Live\ndate: 2026-01-01\ndraft: false\n---\n');
+    mkdirSync(path.join(dir, 'wip'));
+    writeFileSync(path.join(dir, 'wip', 'index.md'), '---\ntitle: WIP\ndate: 2026-01-02\ndraft: true\n---\n');
+    assert.deepEqual(sourcePosts(dir).map((p) => p.slug), ['live']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

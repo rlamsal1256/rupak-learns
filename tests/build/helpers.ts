@@ -29,6 +29,7 @@ export interface SourcePost {
   title: string;
   date: string; // YYYY-MM-DD, the UTC day of the front-matter date
   tags: string[];
+  draft: boolean;
   body: string;
 }
 
@@ -54,15 +55,18 @@ export function parseSourcePost(name: string, dir: string | null, raw: string): 
     title: data.title,
     date: new Date(data.date).toISOString().slice(0, 10),
     tags: data.tags ?? [],
+    draft: data.draft ?? false,
     body,
   };
 }
 
-/** Posts read straight from src/content/posts, independent of Astro. */
-export function sourcePosts(): SourcePost[] {
-  return readdirSync(POSTS_SRC, { withFileTypes: true }).map((e) => {
-    const dir = e.isDirectory() ? path.join(POSTS_SRC, e.name) : null;
-    const file = dir ? path.join(dir, 'index.md') : path.join(POSTS_SRC, e.name);
-    return parseSourcePost(e.name, dir, readFileSync(file, 'utf8'));
-  });
+/** Published posts read straight from src/content/posts, independent of Astro. Drafts are left out, as in the production build. */
+export function sourcePosts(postsDir = POSTS_SRC): SourcePost[] {
+  return readdirSync(postsDir, { withFileTypes: true })
+    .map((e) => {
+      const dir = e.isDirectory() ? path.join(postsDir, e.name) : null;
+      const file = dir ? path.join(dir, 'index.md') : path.join(postsDir, e.name);
+      return parseSourcePost(e.name, dir, readFileSync(file, 'utf8'));
+    })
+    .filter((post) => !post.draft);
 }
