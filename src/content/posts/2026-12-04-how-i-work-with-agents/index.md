@@ -78,5 +78,3 @@ I didn't build this in one go, and you shouldn't either. In the order I'd do it 
 ## Wrapping up
 
 The skills do the work at every stage. The calls stay mine: which ticket to start, whether the design holds, what goes out under my name and when it's done. Those calls are where the time goes now, as I found when I [timed four months of my transcripts](https://rlamsal1256.github.io/rupak-learns/posts/2026-12-03-ai-workflow-bottleneck-is-me/).
-
-A trimmed copy of the script I used reads your local Claude Code transcripts and times each session by skill. It's [on GitHub](https://gist.github.com/rlamsal1256/b385ae889122e334b1ae286897afffe6) if you want to measure your own.
