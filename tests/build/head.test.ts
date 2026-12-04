@@ -23,8 +23,8 @@ test('home page head', () => {
   assert.equal(meta(page, 'og:description'), SITE.description);
   assert.equal(meta(page, 'og:type'), 'website');
   assert.equal(meta(page, 'og:url'), `${ORIGIN}/rupak-learns/`);
-  assert.equal(meta(page, 'og:image'), `${ORIGIN}/rupak-learns/og-default.png`);
-  assert.equal(meta(page, 'twitter:card'), 'summary_large_image');
+  assert.equal(meta(page, 'og:image'), undefined);
+  assert.equal(meta(page, 'twitter:card'), 'summary');
   assert.equal(
     page.querySelector('link[rel=alternate][type="application/rss+xml"]')?.getAttribute('href'),
     '/rupak-learns/index.xml',
@@ -39,7 +39,8 @@ test('post page head describes the post', () => {
   assert.equal(meta(page, 'og:title'), POST.title);
   assert.equal(meta(page, 'og:type'), 'article');
   assert.equal(meta(page, 'og:url'), ORIGIN + url);
-  assert.equal(meta(page, 'og:image'), `${ORIGIN}/rupak-learns/og-default.png`);
+  assert.equal(meta(page, 'og:image'), undefined);
+  assert.equal(meta(page, 'twitter:card'), 'summary');
   const description = excerpt(POST.body, 200);
   assert.match(description, /^I use a Claude Code skill/);
   assert.equal(meta(page, 'description'), description);
