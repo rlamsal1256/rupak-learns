@@ -3,7 +3,7 @@ import { getPosts } from '../lib/posts';
 import { tagCounts } from '../lib/post-utils';
 import { url } from '../lib/url';
 
-// Written by hand to keep the /sitemap.xml path the old site published; @astrojs/sitemap writes sitemap-index.xml.
+// Written by hand so the sitemap stays at /sitemap.xml, where search engines already fetch it; @astrojs/sitemap writes sitemap-index.xml.
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   const paths = [

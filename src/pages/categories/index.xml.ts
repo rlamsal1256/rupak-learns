@@ -3,7 +3,7 @@ import type { APIContext } from 'astro';
 import { url } from '../../lib/url';
 import { SITE } from '../../site';
 
-// The old site published this feed with no items; kept so existing subscriptions don't break.
+// An empty feed at a URL readers subscribe to, so their feed readers don't report it as broken.
 export function GET(context: APIContext) {
   return rss({
     title: `Categories | ${SITE.title}`,

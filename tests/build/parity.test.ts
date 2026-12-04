@@ -4,25 +4,25 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, exists, listOrder, readPage, sourcePosts } from './helpers.ts';
 
-// Every URL that returned 200 on the Hugo site when the rebuild started. Shared links must keep working.
+// Every URL in the snapshot of the live site's public URLs. Shared links must keep working.
 const liveUrls = readFileSync(path.join(ROOT, 'tests/fixtures/live-urls.txt'), 'utf8').split('\n').filter(Boolean);
 
-test('every URL live on the old site exists in the build', () => {
+test('every URL in the live snapshot exists in the build', () => {
   assert.ok(liveUrls.length > 40);
   const missing = liveUrls.filter((u) => !exists(u));
   assert.deepEqual(missing, []);
 });
 
-// The tags the old site published, each with a /page/1/ alias to redirect.
-const OLD_TAGS = ['agents', 'ai', 'blog', 'claude', 'code-review', 'evals', 'hugo', 'skills', 'static-site-generator', 'workflow'];
+// The tags in the live snapshot, each with a /page/1/ alias to redirect.
+const SNAPSHOT_TAGS = ['agents', 'ai', 'blog', 'claude', 'code-review', 'evals', 'hugo', 'skills', 'static-site-generator', 'workflow'];
 const redirects: [string, string][] = [
   ['/rupak-learns/page/1/', '/rupak-learns/'],
   ['/rupak-learns/posts/page/1/', '/rupak-learns/posts/'],
   ['/rupak-learns/categories/', '/rupak-learns/tags/'],
-  ...OLD_TAGS.map((t): [string, string] => [`/rupak-learns/tags/${t}/page/1/`, `/rupak-learns/tags/${t}/`]),
+  ...SNAPSHOT_TAGS.map((t): [string, string] => [`/rupak-learns/tags/${t}/page/1/`, `/rupak-learns/tags/${t}/`]),
 ];
 
-test('old pagination and category URLs redirect to the right page', () => {
+test('pagination and category URLs redirect to the right page', () => {
   for (const [from, to] of redirects) {
     const refresh = readPage(from).querySelector('meta[http-equiv="refresh"]')?.getAttribute('content') ?? '';
     const target = refresh.match(/url=(.*)$/i)?.[1];

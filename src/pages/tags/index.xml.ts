@@ -5,7 +5,7 @@ import { tagCounts } from '../../lib/post-utils';
 import { url } from '../../lib/url';
 import { SITE } from '../../site';
 
-// The old site published a feed of its tags; one item per tag, linking to the tag page.
+// A feed of the tags, one item per tag, linking to the tag page. Readers subscribe to this URL.
 export async function GET(context: APIContext) {
   return rss({
     title: `Tags | ${SITE.title}`,
