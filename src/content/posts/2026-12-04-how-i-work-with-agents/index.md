@@ -7,7 +7,7 @@ tags: ["claude", "ai", "agents", "workflow"]
 
 Most of my day on a client project runs through about two dozen Claude Code skills. Some I start with a slash command. Most of the rest run on a schedule and leave me a page or a report.
 
-I've written about [where a run stops for me](https://rlamsal1256.github.io/rupak-learns/posts/2026-12-02-ai-flow-stops-twice/) and [where the clock time goes](https://rlamsal1256.github.io/rupak-learns/posts/2026-12-03-ai-workflow-bottleneck-is-me/). This post is the tour: which skill does what, when it runs, and which decisions stay mine.
+I've written about [making my agent sessions more autonomous](https://rlamsal1256.github.io/rupak-learns/posts/2026-12-02-ai-flow-stops-twice/) and [finding the bottleneck in my AI workflow](https://rlamsal1256.github.io/rupak-learns/posts/2026-12-03-ai-workflow-bottleneck-is-me/). This post is the tour: which skill does what, when it runs, and which decisions stay mine.
 
 ## The loop
 
@@ -74,3 +74,9 @@ I didn't build this in one go, and you shouldn't either. In the order I'd do it 
 3. Add a scheduled task that only reads and writes a page, like alarm triage. A task that can't change anything is safe to leave running.
 4. Keep a person on anything that speaks for you. Review comments, replies to reviewers and the standup all wait for me.
 5. Add `/retro` and a weekly audit, so the same mistake turns into a skill change or a lint rule instead of a habit.
+
+## Wrapping up
+
+The skills do the work at every stage. The calls stay mine: which ticket to start, whether the design holds, what goes out under my name and when it's done. Those calls are where the time goes now, as I found when I [timed four months of my transcripts](https://rlamsal1256.github.io/rupak-learns/posts/2026-12-03-ai-workflow-bottleneck-is-me/).
+
+A trimmed copy of the script I used reads your local Claude Code transcripts and times each session by skill. It's [on GitHub](https://gist.github.com/rlamsal1256/b385ae889122e334b1ae286897afffe6) if you want to measure your own.
