@@ -22,6 +22,7 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "node-html-parser": "^9.0.10",
-    "pagefind": "^1.6.0"
+    "pagefind": "^1.6.0",
+    "yaml": "^2.9.1"
   }
 }

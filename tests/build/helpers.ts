@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { parse, type HTMLElement } from 'node-html-parser';
+import { parse as parseYaml } from 'yaml';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
 export const DIST = path.join(ROOT, 'dist');
@@ -26,7 +27,7 @@ export interface SourcePost {
   slug: string;
   dir: string | null; // page-bundle folder, null for a flat .md file
   title: string;
-  date: string; // YYYY-MM-DD as written in front matter
+  date: string; // YYYY-MM-DD, the UTC day of the front-matter date
   tags: string[];
   body: string;
 }
@@ -43,16 +44,25 @@ export function shortDate(date: string): string {
   return `${MONTHS[Number(m) - 1]} ${d}`;
 }
 
+/** One post file's front matter and body. The date is the UTC day, as the site coerces and prints it. */
+export function parseSourcePost(name: string, dir: string | null, raw: string): SourcePost {
+  const [, fm, body] = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)!;
+  const data = parseYaml(fm);
+  return {
+    slug: name.replace(/\.md$/, ''),
+    dir,
+    title: data.title,
+    date: new Date(data.date).toISOString().slice(0, 10),
+    tags: data.tags ?? [],
+    body,
+  };
+}
+
 /** Posts read straight from src/content/posts, independent of Astro. */
 export function sourcePosts(): SourcePost[] {
   return readdirSync(POSTS_SRC, { withFileTypes: true }).map((e) => {
     const dir = e.isDirectory() ? path.join(POSTS_SRC, e.name) : null;
     const file = dir ? path.join(dir, 'index.md') : path.join(POSTS_SRC, e.name);
-    const raw = readFileSync(file, 'utf8');
-    const [, fm, body] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
-    const title = fm.match(/^title:\s*"(.*)"\s*$/m)![1];
-    const date = fm.match(/^date:\s*(\d{4}-\d{2}-\d{2})\s*$/m)![1];
-    const tags = JSON.parse(fm.match(/^tags:\s*(\[.*\])\s*$/m)?.[1] ?? '[]');
-    return { slug: e.name.replace(/\.md$/, ''), dir, title, date, tags, body };
+    return parseSourcePost(e.name, dir, readFileSync(file, 'utf8'));
   });
 }
