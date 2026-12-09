@@ -6,12 +6,13 @@ import path from 'node:path';
 import { parseSourcePost, sourcePosts } from '../build/helpers.ts';
 
 test('parseSourcePost reads the strict front matter publish-post writes', () => {
-  const raw = '---\ntitle: "Skills, explained"\ndate: 2025-11-14\ntags: ["claude", "ai"]\ndraft: false\n---\nBody text.\n';
+  const raw = '---\ntitle: "Skills, explained"\ndescription: "What a skill is, in one line."\ndate: 2025-11-14\ntags: ["claude", "ai"]\ndraft: false\n---\nBody text.\n';
   const post = parseSourcePost('2025-11-14-skills-explained.md', null, raw);
   assert.deepEqual(post, {
     slug: '2025-11-14-skills-explained',
     dir: null,
     title: 'Skills, explained',
+    description: 'What a skill is, in one line.',
     date: '2025-11-14',
     tags: ['claude', 'ai'],
     draft: false,

@@ -1,5 +1,6 @@
 ---
 title: "My AI ticket-to-PR run stopped 13 times. Now it stops twice."
+description: "What made my ticket-to-PR skill keep stopping for me, and what I cut so it now stops only for the design and the ready question."
 date: 2026-12-02
 draft: false
 tags: ["claude", "ai", "agents", "workflow"]

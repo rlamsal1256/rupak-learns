@@ -22,6 +22,15 @@ test('meta line shows date, reading time and linked tags', () => {
   }
 });
 
+test('the dek sits right under the title', () => {
+  for (const post of ordered) {
+    const h1 = page(post.slug).querySelector('article h1')!;
+    const dek = h1.nextElementSibling;
+    assert.equal(dek?.classList.contains('dek'), true, `${post.slug}: no .dek after the h1`);
+    assert.equal(dek?.text.trim(), post.description, post.slug);
+  }
+});
+
 test('article is the search index body and holds title and content', () => {
   const article = page('2026-12-03-ai-workflow-bottleneck-is-me').querySelector('article[data-pagefind-body]');
   assert.ok(article);

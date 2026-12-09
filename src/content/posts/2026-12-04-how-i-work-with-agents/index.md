@@ -1,5 +1,6 @@
 ---
 title: "How I work with agents, from ticket to PR"
+description: "The skills and scheduled tasks that carry a client ticket from a rough ask to done on dev, and the calls I still make myself."
 date: 2026-12-04
 draft: false
 tags: ["claude", "ai", "agents", "workflow"]

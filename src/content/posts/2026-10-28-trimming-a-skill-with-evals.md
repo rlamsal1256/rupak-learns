@@ -1,5 +1,6 @@
 ---
 title: "Trimming a skill with evals"
+description: "How I used replayed PR reviews to find which parts of a skill change what the model does, and cut the rest."
 date: 2026-10-28
 draft: false
 tags: ["claude", "ai", "skills", "evals"]

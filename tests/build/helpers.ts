@@ -27,6 +27,7 @@ export interface SourcePost {
   slug: string;
   dir: string | null; // page-bundle folder, null for a flat .md file
   title: string;
+  description: string; // the dek: one line under the title, also the meta and RSS description
   date: string; // YYYY-MM-DD, the UTC day of the front-matter date
   tags: string[];
   draft: boolean;
@@ -53,6 +54,7 @@ export function parseSourcePost(name: string, dir: string | null, raw: string): 
     slug: name.replace(/\.md$/, ''),
     dir,
     title: data.title,
+    description: data.description,
     date: new Date(data.date).toISOString().slice(0, 10),
     tags: data.tags ?? [],
     draft: data.draft ?? false,
