@@ -11,6 +11,7 @@ export function feedResponse(context: APIContext, posts: Post[], title: string):
     site: new URL(url('/'), context.site).href,
     items: posts.map((post) => ({
       title: post.data.title,
+      description: post.data.description,
       pubDate: post.data.date,
       link: url(`posts/${post.id}/`),
       categories: post.data.tags,

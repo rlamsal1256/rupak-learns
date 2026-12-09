@@ -1,5 +1,6 @@
 ---
 title: "I measured four months of my AI workflow. The bottleneck is me."
+description: "I set out to speed up the agent in my ticket workflow. Four months of timing data pointed at me instead."
 date: 2026-12-03
 draft: false
 tags: ["claude", "ai", "agents", "workflow"]

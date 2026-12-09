@@ -18,6 +18,14 @@ for (const feed of ['/rupak-learns/index.xml', '/rupak-learns/posts/index.xml'])
   });
 }
 
+test('each feed item is described by its post’s dek', () => {
+  const items = xml('/rupak-learns/index.xml').querySelectorAll('item');
+  assert.deepEqual(
+    items.map((item) => item.querySelector('description')?.text),
+    posts.map((p) => p.description),
+  );
+});
+
 test('a tag feed has only that tag’s posts', () => {
   assert.deepEqual(
     itemLinks('/rupak-learns/tags/evals/index.xml'),

@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parse, type HTMLElement } from 'node-html-parser';
 import { DIST, ROOT, readPage, sourcePosts } from './helpers.ts';
-import { excerpt } from '../../src/lib/post-utils.ts';
 import { SITE } from '../../src/site.ts';
 
 const ORIGIN = 'https://rlamsal1256.github.io';
@@ -41,11 +40,16 @@ test('post page head describes the post', () => {
   assert.equal(meta(page, 'og:url'), ORIGIN + url);
   assert.equal(meta(page, 'og:image'), undefined);
   assert.equal(meta(page, 'twitter:card'), 'summary');
-  const description = excerpt(POST.body, 200);
-  assert.match(description, /^I use a Claude Code skill/);
-  assert.equal(meta(page, 'description'), description);
-  assert.equal(meta(page, 'og:description'), description);
+  assert.equal(meta(page, 'description'), POST.description);
+  assert.equal(meta(page, 'og:description'), POST.description);
   assert.equal(meta(page, 'article:published_time'), POST.date);
+});
+
+test('every post’s preview text is its dek', () => {
+  for (const post of sourcePosts()) {
+    assert.ok(post.description?.trim().length > 20, `${post.slug} dek is ${JSON.stringify(post.description)}`);
+    assert.equal(meta(readPage(`/rupak-learns/posts/${post.slug}/`), 'og:description'), post.description, post.slug);
+  }
 });
 
 /** Builds the site into a temp folder with the given Umami id ('' = none) and returns its home page. */
@@ -64,13 +68,6 @@ function buildHomeWithUmamiId(id: string): HTMLElement {
 }
 
 // These build their own copies, so they hold whether or not CI set an id for the main dist/.
-test('a post whose body starts with a rule still gets a real preview text', () => {
-  const page = readPage('/rupak-learns/posts/2025-11-14-skills-explained/');
-  const description = meta(page, 'og:description') ?? '';
-  assert.ok(description.length > 20, `description is ${JSON.stringify(description)}`);
-  assert.match(description, /^Skills are portable and reusable/);
-});
-
 test('no analytics script without an Umami website id', () => {
   assert.equal(buildHomeWithUmamiId('').querySelectorAll('script[src*="umami"]').length, 0);
 });

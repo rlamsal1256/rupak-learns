@@ -1,5 +1,6 @@
 ---
 title: "Setting Up Hugo Blog"
+description: "How I set up the first version of this blog with Hugo, a single-binary static site generator, and deployed it to GitHub Pages."
 date: 2025-11-14
 draft: false
 tags: ["hugo", "static-site-generator", "blog"]

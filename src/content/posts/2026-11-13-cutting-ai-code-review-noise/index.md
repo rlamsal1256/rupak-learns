@@ -1,5 +1,6 @@
 ---
 title: "Cutting AI code review noise in half"
+description: "How an agent whose only job is to argue each finding is wrong cut my AI code review comments in half without missing a bug."
 date: 2026-11-13
 draft: false
 tags: ["claude", "ai", "code-review", "evals"]

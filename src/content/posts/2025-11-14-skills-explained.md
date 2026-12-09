@@ -1,5 +1,6 @@
 ---
 title: "Understanding Claude Skills"
+description: "A short note on Anthropic’s explainer of how Claude skills differ from subagents."
 date: 2025-11-14
 draft: false
 tags: ["claude", "ai"]

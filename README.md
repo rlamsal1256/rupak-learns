@@ -35,11 +35,14 @@ Front matter:
 ```markdown
 ---
 title: "Title of What I Learned"
+description: "One line on what the post sets out to find or show."
 date: 2026-12-03
 draft: false
 tags: ["claude", "ai"]
 ---
 ```
+
+`description` is the dek: it shows under the title and is the post's link-preview and RSS description. The build fails without one.
 
 Reference diagrams with a relative path: `![Alt text describing the diagram](diagram.svg)`. A single-file post (`src/content/posts/YYYY-MM-DD-slug.md`) works too when it has no images.
 

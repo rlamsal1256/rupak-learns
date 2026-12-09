@@ -58,21 +58,3 @@ export function tagCounts(posts: { data: { tags: string[] } }[]): { tag: string;
   for (const post of posts) for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
   return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => a.tag.localeCompare(b.tag));
 }
-
-/** Plain text of the first prose paragraph, cut at a word boundary: the link-preview description. */
-export function excerpt(markdown: string, maxChars: number): string {
-  const paragraph =
-    markdown
-      .split(/\n\s*\n/)
-      .map((p) => p.trim())
-      .find((p) => p && !/^(#|!\[|\||[-*+] |\d+\. |```|<|([-*_])\2{2,}\s*$)/.test(p)) ?? '';
-  const text = paragraph
-    .replace(/^>\s?/gm, '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*`]/g, '')
-    .replace(/(?<![A-Za-z0-9])_+|_+(?![A-Za-z0-9])/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (text.length <= maxChars) return text;
-  return `${text.slice(0, maxChars).replace(/\s+\S*$/, '')}…`;
-}
