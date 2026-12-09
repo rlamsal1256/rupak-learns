@@ -27,7 +27,7 @@ for (const url of ['/rupak-learns/', '/rupak-learns/posts/']) {
   });
 }
 
-test('home leads with the intro; posts page with a heading', () => {
-  assert.equal(readPage('/rupak-learns/').querySelector('.intro')?.text.trim(), SITE.intro);
+test('home leads with the site description; posts page with a heading', () => {
+  assert.equal(readPage('/rupak-learns/').querySelector('.intro')?.text.trim(), SITE.description);
   assert.equal(readPage('/rupak-learns/posts/').querySelector('h1')?.text.trim(), 'Posts');
 });
