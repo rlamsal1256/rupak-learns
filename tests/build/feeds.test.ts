@@ -47,7 +47,7 @@ test('the categories feed is valid RSS with no items', () => {
 test('sitemap.xml lists every real page and no redirect stubs', () => {
   const locs = xml('/rupak-learns/sitemap.xml').querySelectorAll('loc').map((l) => l.text.trim());
   for (const p of posts) assert.ok(locs.includes(`${SITE}/rupak-learns/posts/${p.slug}/`), p.slug);
-  for (const u of ['/rupak-learns/', '/rupak-learns/posts/', '/rupak-learns/tags/', '/rupak-learns/tags/evals/', '/rupak-learns/search/']) {
+  for (const u of ['/rupak-learns/', '/rupak-learns/posts/', '/rupak-learns/tags/', '/rupak-learns/tags/evals/', '/rupak-learns/search/', '/rupak-learns/about/']) {
     assert.ok(locs.includes(SITE + u), u);
   }
   assert.ok(!locs.some((l) => l.includes('/page/1/') || l.includes('/categories/')), 'redirect stub in sitemap');

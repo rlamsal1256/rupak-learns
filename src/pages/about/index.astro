@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="About" description="Who writes Rupak Learns, and what it covers.">
+  <h1>About</h1>
+  <p>
+    I’m Rupak Lamsal, a software engineer at MojoTech. Most days I build software with AI agents, and this blog is
+    where I write up what I tried, what I measured, and what changed.
+  </p>
+  <p>
+    Most posts are about Claude Code: skills, AI code review, and the path from a ticket to a pull request. When I can,
+    I measure before and after, and I say when something didn’t work.
+  </p>
+  <p>
+    Elsewhere: <a href="https://github.com/rlamsal1256">GitHub</a> and <a href="https://x.com/rlamsal1256">X</a>. New
+    posts come out on the <a href={url('index.xml')}>RSS feed</a>.
+  </p>
+</Base>

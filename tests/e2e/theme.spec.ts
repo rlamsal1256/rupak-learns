@@ -65,6 +65,7 @@ test('nav shows the logo and links under the base path', async ({ page }) => {
   await expect(nav.getByRole('link', { name: 'Rupak learns' })).toHaveAttribute('href', '/rupak-learns/');
   for (const [name, href] of [
     ['posts', '/rupak-learns/posts/'],
+    ['about', '/rupak-learns/about/'],
     ['tags', '/rupak-learns/tags/'],
     ['search ⌘K', '/rupak-learns/search/'],
     ['rss', '/rupak-learns/index.xml'],
