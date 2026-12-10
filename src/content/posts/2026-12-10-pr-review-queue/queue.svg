@@ -1,85 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" role="img" aria-label="Nothing reaches GitHub until I say send" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438" role="img" aria-label="How a teammate's PR gets reviewed, in four stages, with bounded rounds" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
   <defs>
     <marker id="queue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8a8a"/></marker>
   </defs>
-  <rect width="760" height="450" rx="12" fill="#ffffff"/>
-  <text x="24" y="32" font-size="15" font-weight="600" fill="#1f1f1f">Nothing reaches GitHub until I say send</text>
+  <rect width="760" height="438" rx="12" fill="#ffffff"/>
+  <text x="24" y="32" font-size="15" font-weight="600" fill="#1f1f1f">How a teammate's PR gets reviewed</text>
   <g fill="none" stroke="#8a8a8a" stroke-width="1.25">
-    <path d="M184 86H212" marker-end="url(#queue-arrow)"/>
-    <path d="M372 86H400" marker-end="url(#queue-arrow)"/>
-    <path d="M560 86H588" marker-end="url(#queue-arrow)"/>
-    <path d="M480 112V130"/>
-    <path d="M104 130H480"/>
-    <path d="M104 130V148" marker-end="url(#queue-arrow)"/>
-    <path d="M292 130V148" marker-end="url(#queue-arrow)"/>
-    <path d="M480 130V148" marker-end="url(#queue-arrow)"/>
-    <path d="M104 200V224"/>
-    <path d="M292 200V224"/>
-    <path d="M480 200V224"/>
-    <path d="M104 224H480"/>
-    <path d="M104 224V248" marker-end="url(#queue-arrow)"/>
-    <path d="M184 274H212" marker-end="url(#queue-arrow)"/>
-    <path d="M372 274H400" marker-end="url(#queue-arrow)"/>
-    <path d="M560 274H588" marker-end="url(#queue-arrow)"/>
-    <path d="M668 300V336" marker-end="url(#queue-arrow)"/>
-    <path d="M588 362H560" marker-end="url(#queue-arrow)"/>
-    <path d="M400 362H372" marker-end="url(#queue-arrow)"/>
-    <path d="M212 362H12V86H24" marker-end="url(#queue-arrow)"/>
+    <rect x="24" y="48" width="163" height="232" rx="8"/>
+    <rect x="207" y="48" width="163" height="232" rx="8"/>
+    <rect x="390" y="48" width="163" height="232" rx="8"/>
+    <rect x="24" y="324" width="224" height="60" rx="8"/>
+    <rect x="268" y="324" width="224" height="60" rx="8"/>
+    <rect x="512" y="324" width="224" height="60" rx="8"/>
+  </g>
+  <rect x="573" y="48" width="163" height="232" rx="8" fill="none" stroke="#d97757" stroke-width="2"/>
+  <g fill="#d97757" fill-opacity="0.12" stroke="#d97757" stroke-width="1.25">
+    <rect x="581" y="132" width="147" height="44" rx="6"/>
+    <rect x="581" y="182" width="147" height="44" rx="6"/>
+    <rect x="24" y="404" width="14" height="14" rx="3" stroke-width="2"/>
   </g>
   <g fill="none" stroke="#8a8a8a" stroke-width="1.25">
-    <rect x="24" y="60" width="160" height="52" rx="8"/>
-    <rect x="212" y="60" width="160" height="52" rx="8"/>
-    <rect x="400" y="60" width="160" height="52" rx="8"/>
-    <rect x="588" y="60" width="160" height="52" rx="8"/>
-    <rect x="24" y="148" width="160" height="52" rx="8"/>
-    <rect x="212" y="148" width="160" height="52" rx="8"/>
-    <rect x="400" y="148" width="160" height="52" rx="8"/>
-    <rect x="24" y="248" width="160" height="52" rx="8"/>
-    <rect x="212" y="248" width="160" height="52" rx="8"/>
-    <rect x="588" y="336" width="160" height="52" rx="8"/>
-    <rect x="400" y="336" width="160" height="52" rx="8"/>
-    <rect x="212" y="336" width="160" height="52" rx="8"/>
+    <path d="M188 66H206" marker-end="url(#queue-arrow)"/>
+    <path d="M371 66H389" marker-end="url(#queue-arrow)"/>
+    <path d="M554 66H572" marker-end="url(#queue-arrow)"/>
+    <path d="M249 354H267" marker-end="url(#queue-arrow)"/>
+    <path d="M493 354H511" marker-end="url(#queue-arrow)"/>
   </g>
-  <g fill="#d97757" fill-opacity="0.12" stroke="#d97757" stroke-width="2">
-    <rect x="400" y="248" width="160" height="52" rx="8"/>
-    <rect x="588" y="248" width="160" height="52" rx="8"/>
-    <rect x="24" y="412" width="14" height="14" rx="3"/>
-  </g>
-  <g text-anchor="middle" font-weight="600" fill="#1f1f1f">
-    <text x="104" y="83">Every 30 minutes</text>
-    <text x="292" y="83">Read GitHub and Slack</text>
-    <text x="480" y="83">Anything new?</text>
-    <text x="668" y="83">Stop</text>
-    <text x="104" y="171">Code review</text>
-    <text x="292" y="171">Security review</text>
-    <text x="480" y="171">QA tester (trial)</text>
-    <text x="104" y="271">Merge risk (trial)</text>
-    <text x="292" y="271">Queue page</text>
-    <text x="480" y="271">Triage each comment</text>
-    <text x="668" y="271">Mark Ready, say send</text>
-    <text x="668" y="359">Send checks</text>
-    <text x="480" y="359">Review on GitHub</text>
-    <text x="292" y="359">Author pushes</text>
-  </g>
-  <g text-anchor="middle" font-size="11.5" fill="#5f5f5f">
-    <text x="104" y="101">weekdays, 8:00 to 18:30</text>
-    <text x="292" y="101">PRs waiting on me</text>
-    <text x="480" y="101">compared with last run</text>
-    <text x="668" y="101">closes its own tab</text>
-    <text x="104" y="189">two finders, verified</text>
-    <text x="292" y="189">checklist per repo</text>
-    <text x="480" y="189">I pick what goes out</text>
-    <text x="104" y="289">shown, never posted</text>
-    <text x="292" y="289">draft comments per PR</text>
-    <text x="480" y="289" fill="#1f1f1f">keep, edit, drop, redraft</text>
-    <text x="668" y="289" fill="#1f1f1f">the only way to GitHub</text>
-    <text x="668" y="377">head unchanged, no clash</text>
-    <text x="480" y="377">findings frozen</text>
-    <text x="292" y="377">next round, changes only</text>
+  <g font-weight="600" fill="#1f1f1f">
+    <text x="38" y="71">1  Intake</text>
+    <text x="221" y="71">2  Find, blind</text>
+    <text x="404" y="71">3  Verify</text>
+    <text x="587" y="71" fill="#b4532f">4  Page and send</text>
+
+    <text x="38" y="102">Every 30 min</text>
+    <text x="38" y="152">Read GitHub, Slack</text>
+    <text x="38" y="202">Nothing new?</text>
+    <text x="38" y="252">Check out each PR</text>
+
+    <text x="221" y="102">Claude reviewer</text>
+    <text x="221" y="152">Codex</text>
+    <text x="221" y="202">Security review</text>
+    <text x="221" y="252">QA tester (trial)</text>
+
+    <text x="404" y="102">Verifiers</text>
+    <text x="404" y="152">Fix-checks</text>
+    <text x="404" y="202">Criteria checks</text>
+    <text x="404" y="252">Merge risk (trial)</text>
+
+    <text x="590" y="102">Draft comments</text>
+    <text x="590" y="152">Triage each one</text>
+    <text x="590" y="202">Mark Ready, send</text>
+    <text x="590" y="252">Post the review</text>
+
+    <text x="24" y="308">Rounds: each send starts the next one</text>
+    <text x="38" y="348">Round 1</text>
+    <text x="282" y="348">Rounds 2 and 3</text>
+    <text x="526" y="348">After round 3</text>
+    <text x="46" y="416" font-weight="400" font-size="11.5" fill="#5f5f5f">I decide</text>
   </g>
   <g font-size="11.5" fill="#5f5f5f">
-    <text x="566" y="80">no</text>
-    <text x="488" y="126">yes</text>
-    <text x="46" y="423">I decide</text>
+    <text x="38" y="119">weekdays, 8:00 to 18:30</text>
+    <text x="38" y="169">PRs waiting on me</text>
+    <text x="38" y="219">stop, close the tab</text>
+    <text x="38" y="269">plus its ticket</text>
+
+    <text x="221" y="119">bugs, ticket criteria</text>
+    <text x="221" y="169">second model, blind</text>
+    <text x="221" y="219">checklist per repo</text>
+    <text x="221" y="269">what could break</text>
+
+    <text x="404" y="119">try to disprove each</text>
+    <text x="404" y="169">was it fixed?</text>
+    <text x="404" y="219">proof before asking</text>
+    <text x="404" y="269">shown, never posted</text>
+
+    <text x="590" y="119">one card per PR</text>
+    <text x="590" y="169" fill="#1f1f1f">edit, drop, /redraft</text>
+    <text x="590" y="219" fill="#1f1f1f">only way to GitHub</text>
+    <text x="590" y="269">refuses if head moved</text>
+
+    <text x="38" y="368">the whole PR</text>
+    <text x="282" y="366">only what changed</text>
+    <text x="282" y="380">new: Critical or Should fix</text>
+    <text x="526" y="368">only a new Critical</text>
   </g>
 </svg>
