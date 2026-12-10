@@ -1,12 +1,12 @@
 ---
-title: "The queue that reviews my teammates' PRs"
-description: "How a scheduled task reviews the pull requests waiting on me and holds every comment until I say “send”."
+title: "How I review my teammates' PRs"
+description: "The scheduled task I use to find, review and verify the pull requests waiting on me, and why nothing posts until I say “send”."
 date: 2026-12-10
 draft: false
 tags: ["claude", "ai", "agents", "code-review"]
 ---
 
-When a teammate opens a pull request, a scheduled task reviews it before I look. Its comments wait on a page until I've read them. I've written up [one review round](https://rlamsal1256.github.io/rupak-learns/posts/2026-11-13-cutting-ai-code-review-noise/) and [where the queue fits in my day](https://rlamsal1256.github.io/rupak-learns/posts/2026-12-04-how-i-work-with-agents/). This is the whole queue.
+When a teammate opens a pull request, I have a scheduled task do the first pass before I look. Its comments wait on a page until I've read them and decided what goes out. I've written up [one review round](https://rlamsal1256.github.io/rupak-learns/posts/2026-11-13-cutting-ai-code-review-noise/) and [where the queue fits in my day](https://rlamsal1256.github.io/rupak-learns/posts/2026-12-04-how-i-work-with-agents/). This is the whole queue.
 
 ![Four stages. Intake: every 30 minutes on weekdays from 8:00 to 18:30, read GitHub and Slack for PRs waiting on me, stop and close the tab if nothing is new, otherwise check out each PR with its ticket. Find, blind: a Claude reviewer, Codex, a security review with a checklist per repo and a QA tester (trial). Verify: verifiers try to disprove each finding, fix-checks ask whether earlier findings were fixed, criteria checks look for proof before asking, and merge risk (trial) is shown but never posted. Page and send: draft comments, one card per PR. I triage each one, then mark it Ready and say send, the only way to GitHub. The post refuses if the head moved. Below, rounds: round 1 reviews the whole PR, rounds 2 and 3 check only what changed and raise only new Critical or Should fix findings, and after round 3 only a new Critical.](queue.svg)
 
